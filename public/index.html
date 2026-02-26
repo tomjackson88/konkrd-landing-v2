@@ -1,0 +1,4422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konkrd - Life Admin Conquered</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Konkrd';
+      src: url('https://fonts.gstatic.com/s/outfit/v11/QGYyz_MVcBeNP4NjuGObqx1XmO1I4TC1C4G-EiAou6Y.woff2') format('woff2');
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #FFFFFF;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 18px 0 19px;
+      border-bottom: 1px solid rgba(232, 232, 234, 0.5);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+    }
+    
+    .header-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .logo {
+      height: 54px;
+      width: auto;
+    }
+    
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, #FAFAFB 0%, #FFFFFF 100%);
+      min-height: calc(100vh - 90px);
+      padding-bottom: 0;
+      overflow: hidden;
+    }
+    
+    .hero-container {
+      position: relative;
+      z-index: 10;
+      max-width: 1136px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: calc(100vh - 90px);
+      justify-content: center;
+      /* 45:55 ratio - more space above (55%) pushes content lower */
+      padding-top: calc((100vh - 90px) * 0.10);
+      padding-bottom: calc((100vh - 90px) * 0.0);
+    }
+    
+    /* Hero top content wrapper */
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(70px);
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .hero-top.shifted {
+      transform: translateY(-60px);
+    }
+    
+    /* Initial trustpilot (under buttons) */
+    .trustpilot-initial {
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .trustpilot-initial.hidden {
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+      margin: 0;
+    }
+    
+    /* AI-Powered Badge with animated gradient border */
+    .badge-wrapper {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    
+    .sparkle {
+      position: absolute;
+      top: -24px;
+      left: calc(50% + 40px);
+      transform: rotate(-14deg);
+      width: 28px;
+      height: 28px;
+      opacity: 0.9;
+    }
+    
+    .ai-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 17px;
+      border-radius: 100px;
+      background: #FFFFFF;
+      box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.03);
+      z-index: 1;
+    }
+    
+    /* Animated gradient border container */
+    .ai-badge::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      bottom: -1px;
+      border-radius: 100px;
+      background: conic-gradient(
+        from var(--gradient-angle, 0deg),
+        transparent 0deg,
+        #F041D8 30deg,
+        #F041D8 60deg,
+        #1992F6 120deg,
+        transparent 180deg,
+        transparent 360deg
+      );
+      z-index: -1;
+      animation: rotate-gradient 3s linear infinite;
+    }
+    
+    /* Inner white background to create border effect */
+    .ai-badge::after {
+      content: '';
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      right: 1px;
+      bottom: 1px;
+      border-radius: 100px;
+      background: #FFFFFF;
+      z-index: -1;
+    }
+    
+    @property --gradient-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+    
+    @keyframes rotate-gradient {
+      0% {
+        --gradient-angle: 0deg;
+      }
+      100% {
+        --gradient-angle: 360deg;
+      }
+    }
+    
+    /* Fallback for browsers that don't support @property */
+    @supports not (background: conic-gradient(from var(--gradient-angle, 0deg), red, blue)) {
+      .ai-badge::before {
+        background: linear-gradient(90deg, #F041D8, #1992F6);
+        animation: none;
+      }
+    }
+    
+    .ai-badge span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #48484A;
+      line-height: 20.8px;
+    }
+    
+    /* Main Heading */
+    .heading {
+      text-align: center;
+      margin-top: 32px;
+    }
+    
+    .heading h1 {
+      font-size: 58px;
+      font-weight: 700;
+      color: #0A0A0A;
+      letter-spacing: -2px;
+      line-height: 64px;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(90deg, #F041D8 52.885%, #1992F6 83.173%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Subtitle */
+    .subtitle {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 24px;
+      font-weight: 400;
+      color: #6E6E73;
+      line-height: 33px;
+    }
+    
+    /* Hero CTA Buttons */
+    .hero-cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-top: 40px;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .hero-cta-buttons.hidden {
+      opacity: 0;
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+      margin: 0;
+    }
+    
+    .hero-btn-primary {
+      padding: 16px 32px;
+      border-radius: 12px;
+      background: #0A0A0A;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .hero-btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+    
+    .hero-btn-secondary {
+      padding: 16px 32px;
+      border-radius: 12px;
+      background: transparent;
+      border: 2px solid transparent;
+      background-image: linear-gradient(#FFFFFF, #FFFFFF), linear-gradient(135deg, #5498F9 0%, #9B7BF6 50%, #ED2EF2 100%);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      font-family: 'Inter', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #0A0A0A;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    
+    .hero-btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(155, 123, 246, 0.2);
+    }
+    
+    /* Chat Wrapper - Contains chat box AND the 3D icons AND trustpilot */
+    .chat-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: 13px auto 0;
+      transform-origin: center top;
+      opacity: 0;
+      transform: translateY(30px);
+      pointer-events: none;
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .chat-wrapper.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    
+    /* 3D Icons - Positioned relative to chat wrapper */
+    .icon-3d {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+    }
+    
+    .icon-3d-left {
+      bottom: 90px;
+      left: -55px;
+      width: 77px;
+      height: 67px;
+      filter: drop-shadow(0px 4px 24px rgba(63, 140, 244, 0.6));
+    }
+    
+    .icon-3d-right {
+      top: -40px;
+      right: -65px;
+      width: 105px;
+      height: 105px;
+      transform: rotate(11deg);
+      filter: drop-shadow(0px 4px 24px rgba(63, 140, 244, 0.6));
+    }
+    
+    /* Chat Container */
+    .chat-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid #E8E8EA;
+      box-shadow: 0px 16px 32px rgba(0, 0, 0, 0.1), 0px 8px 16px rgba(0, 0, 0, 0.05);
+    }
+    
+    /* Chat Header */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: #000000;
+      border-bottom: 1px solid #E8E8EA;
+    }
+    
+    .gradient-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5498F9 0%, #9B7BF6 50%, #ED2EF2 100%);
+    }
+    
+    .gradient-icon.large {
+      width: 34px;
+      height: 34px;
+      box-shadow: 0px 2px 8px rgba(84, 152, 249, 0.2);
+    }
+    
+    .gradient-icon.small {
+      width: 28px;
+      height: 28px;
+      box-shadow: 0px 2px 6px rgba(84, 152, 249, 0.15);
+      flex-shrink: 0;
+    }
+    
+    .gradient-icon img {
+      width: 18px;
+      height: 18px;
+    }
+    
+    .gradient-icon.small img {
+      width: 16px;
+      height: 16px;
+    }
+    
+    .chat-header-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    
+    .chat-header-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FAFAFB;
+      line-height: 24px;
+    }
+    
+    .chat-header-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #10B981;
+      border-radius: 50%;
+      animation: pulse 1.5s ease-in-out infinite;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 1);
+    }
+    
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.8);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+        transform: scale(1.1);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        transform: scale(1);
+      }
+    }
+    
+    .status-text {
+      font-size: 13px;
+      font-weight: 400;
+      color: #10B981;
+      line-height: 20.8px;
+    }
+    
+    /* Chat Body */
+    .chat-body {
+      padding: 20px 24px;
+      background: #FFFFFF;
+      min-height: 120px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .message-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    
+    .message-bubble {
+      padding: 4px 0;
+      max-width: 570px;
+      margin-top: -2px;
+    }
+    
+    .message-text {
+      font-size: 15px;
+      font-weight: 400;
+      color: #0A0A0A;
+      line-height: 28px;
+      text-align: left;
+    }
+    
+    /* Typing indicator */
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 0;
+    }
+    
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #C7C7CC;
+      animation: typingBounce 1.4s ease-in-out infinite;
+    }
+    
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+    
+    /* Message row entrance */
+    .message-row-enter {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    
+    /* Typing cursor blink */
+    .message-text .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: #0A0A0A;
+      margin-left: 1px;
+      vertical-align: text-bottom;
+      animation: cursorBlink 0.6s step-end infinite;
+    }
+    
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    /* Chat Input */
+    .chat-input-area {
+      padding: 16px 24px 24px;
+      background: #FFFFFF;
+    }
+    
+    .input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FAFAFB;
+      border: 1px solid #E8E8EA;
+      border-radius: 12px;
+      padding: 8px 8px 8px 16px;
+      transition: border-color 0.2s;
+    }
+    
+    .input-wrapper:focus-within {
+      border-color: #1992F6;
+    }
+    
+    /* Large input wrapper - Claude-style */
+    .input-wrapper-large {
+      display: flex;
+      flex-direction: column;
+      background: #FAFAFB;
+      border: 1px solid #E8E8EA;
+      border-radius: 16px;
+      padding: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    
+    .input-wrapper-large:focus-within {
+      border-color: #5498F9;
+      box-shadow: 0 0 0 3px rgba(84, 152, 249, 0.1);
+    }
+    
+    .text-input-large {
+      width: 100%;
+      min-height: 60px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      color: #0A0A0A;
+      outline: none;
+      resize: none;
+      line-height: 1.5;
+    }
+    
+    .text-input-large::placeholder {
+      color: #999999;
+    }
+    
+    .input-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #E8E8EA;
+    }
+    
+    .input-action-buttons {
+      display: flex;
+      gap: 8px;
+    }
+    
+    .action-btn-small {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      height: 36px;
+      background: #FFFFFF;
+      border: 1px solid #E8E8EA;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    
+    .action-btn-small:hover {
+      border-color: #5498F9;
+      background: rgba(84, 152, 249, 0.05);
+    }
+    
+    .action-btn-small span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #6E6E73;
+      line-height: 17px;
+      white-space: nowrap;
+    }
+    
+    .action-btn-small svg {
+      flex-shrink: 0;
+    }
+    
+    .text-input {
+      flex: 1;
+      height: 36px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 400;
+      color: #0A0A0A;
+      outline: none;
+    }
+    
+    .text-input::placeholder {
+      color: #999999;
+    }
+    
+    .input-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      height: 36px;
+      background: #FFFFFF;
+      border: 1px solid #E8E8EA;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    
+    .action-btn:hover {
+      border-color: #5498F9;
+      background: rgba(84, 152, 249, 0.05);
+      transform: translateY(-1px);
+    }
+    
+    .action-btn span {
+      font-size: 13px;
+      font-weight: 500;
+      color: #0A0A0A;
+      line-height: 17px;
+      white-space: nowrap;
+    }
+    
+    .action-btn svg {
+      flex-shrink: 0;
+    }
+    
+    .submit-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: #0A0A0A;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #FFFFFF;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    
+    .submit-btn:hover {
+      background: #333333;
+    }
+    
+    /* Quick reply chips */
+    .quick-replies {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      margin-left: 44px;
+      flex-wrap: wrap;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), 
+                  opacity 0.4s ease,
+                  margin-top 0.4s ease;
+      margin-top: 0;
+    }
+    
+    .quick-replies.expanded {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 16px;
+    }
+    
+    .quick-reply-chip {
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(84,152,249,0.08), rgba(237,46,242,0.08));
+      border: 1px solid rgba(84,152,249,0.2);
+      font-size: 14px;
+      font-weight: 500;
+      color: #5498F9;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px) scale(0.95);
+      transition: all 0.35s ease;
+      white-space: nowrap;
+    }
+    
+    .quick-reply-chip.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    
+    .quick-reply-chip:hover {
+      background: linear-gradient(135deg, rgba(84,152,249,0.15), rgba(237,46,242,0.15));
+      border-color: rgba(84,152,249,0.4);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 4px 12px rgba(84,152,249,0.15);
+    }
+    
+    /* Input micro-interaction — gentle glow pulse */
+    .input-wrapper.glow-active {
+      animation: inputGlow 2.5s ease-in-out infinite;
+    }
+    
+    @keyframes inputGlow {
+      0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(84,152,249,0); 
+        border-color: #E8E8EA;
+      }
+      50% { 
+        box-shadow: 0 0 12px 2px rgba(84,152,249,0.12); 
+        border-color: rgba(84,152,249,0.3);
+      }
+    }
+    
+    /* Cycling placeholder fade */
+    .text-input.cycling::placeholder {
+      transition: opacity 0.3s ease;
+    }
+    
+    .text-input.cycling.fading::placeholder {
+      opacity: 0;
+    }
+    
+    /* Background Decoration - Single evolving gradient behind chatbox */
+    
+    /* Main evolving gradient behind chatbox - lowered, side-to-side movement */
+    .bg-gradient-center {
+      position: absolute;
+      left: 50%;
+      top: 68%;
+      transform: translate(-50%, -50%);
+      width: 750px;
+      height: 450px;
+      background: linear-gradient(
+        135deg,
+        rgba(84, 152, 249, 0.5) 0%,
+        rgba(155, 123, 246, 0.4) 30%,
+        rgba(237, 46, 242, 0.45) 60%,
+        rgba(240, 65, 216, 0.35) 100%
+      );
+      filter: blur(65px);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+      animation: morph-shape 10s ease-in-out infinite;
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    /* Side-to-side morphing animation for center gradient */
+    @keyframes morph-shape {
+      0% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translate(-35%, -50%) scale(1) rotate(0deg);
+      }
+      15% {
+        border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+        transform: translate(-55%, -52%) scale(1.08, 0.94) rotate(3deg);
+      }
+      30% {
+        border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+        transform: translate(-65%, -48%) scale(0.95, 1.08) rotate(-2deg);
+      }
+      50% {
+        border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%;
+        transform: translate(-50%, -50%) scale(1.05, 0.96) rotate(2deg);
+      }
+      70% {
+        border-radius: 55% 45% 50% 50% / 50% 50% 55% 45%;
+        transform: translate(-35%, -52%) scale(0.96, 1.06) rotate(-3deg);
+      }
+      85% {
+        border-radius: 50% 50% 45% 55% / 55% 45% 50% 50%;
+        transform: translate(-45%, -48%) scale(1.04, 0.98) rotate(2deg);
+      }
+      100% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translate(-35%, -50%) scale(1) rotate(0deg);
+      }
+    }
+    
+    /* Subtle accent blobs */
+    .bg-blob-top-right {
+      position: absolute;
+      top: -80px;
+      right: -120px;
+      width: 500px;
+      height: 400px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(84, 152, 249, 0.18) 0%, rgba(155, 123, 246, 0.08) 45%, transparent 70%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+      animation: drift-slow 14s ease-in-out infinite;
+    }
+    
+    .bg-blob-mid-left {
+      position: absolute;
+      top: 40%;
+      left: -160px;
+      width: 450px;
+      height: 350px;
+      background: radial-gradient(ellipse at 50% 50%, rgba(237, 46, 242, 0.12) 0%, rgba(200, 80, 240, 0.06) 45%, transparent 70%);
+      filter: blur(50px);
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 50%;
+      animation: drift-slow 16s ease-in-out infinite reverse;
+    }
+    
+    @keyframes drift-slow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(15px, -10px) scale(1.04); }
+      66% { transform: translate(-10px, 12px) scale(0.97); }
+    }
+    
+    /* 3D icon parallax transition */
+    .icon-3d {
+      transition: transform 0.3s ease-out;
+    }
+    
+    /* Trustpilot Rating */
+    .trustpilot-rating {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    
+    .trustpilot-stars {
+      display: flex;
+      gap: 3px;
+    }
+    
+    .trustpilot-stars svg {
+      width: 22px;
+      height: 22px;
+    }
+    
+    .trustpilot-score {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+    
+    .trustpilot-text {
+      font-size: 15px;
+      font-weight: 400;
+      color: #6E6E73;
+    }
+    
+    .trustpilot-reviews {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0A0A0A;
+    }
+    
+    .trustpilot-logo {
+      margin-left: 4px;
+      width: 88px;
+      height: 22px;
+    }
+    
+    /* Decorative squiggles at bottom */
+    .squiggle-bottom {
+      position: absolute;
+      bottom: 40px;
+      right: 15%;
+      width: 120px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    
+    /* Responsive */
+    @media (max-width: 900px) {
+      .icon-3d-left {
+        left: -20px;
+        width: 60px;
+        height: 52px;
+      }
+      
+      .icon-3d-right {
+        right: -30px;
+        width: 80px;
+        height: 80px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .heading h1 {
+        font-size: 48px;
+        line-height: 52px;
+        letter-spacing: -1px;
+      }
+      
+      .subtitle {
+        font-size: 18px;
+        line-height: 26px;
+        padding: 0 20px;
+      }
+      
+      .hero-cta-buttons {
+        flex-direction: column;
+        padding: 0 20px;
+        gap: 12px;
+      }
+      
+      .hero-btn-primary,
+      .hero-btn-secondary {
+        width: 100%;
+        padding: 14px 24px;
+        font-size: 16px;
+      }
+      
+      .chat-wrapper {
+        margin: 40px 16px 0;
+        max-width: calc(100% - 32px);
+      }
+      
+      .icon-3d {
+        display: none;
+      }
+      
+      .input-wrapper {
+        flex-wrap: wrap;
+        padding: 8px;
+      }
+      
+      .text-input {
+        width: 100%;
+        flex: none;
+        margin-bottom: 8px;
+      }
+      
+      .input-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      
+      .dropdown-btn {
+        flex: 1;
+      }
+      
+      .hero-container {
+        padding: 50px 16px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .heading h1 {
+        font-size: 36px;
+        line-height: 42px;
+      }
+      
+      .subtitle {
+        font-size: 16px;
+        line-height: 24px;
+      }
+      
+      .chat-body {
+        padding: 20px 16px;
+      }
+      
+      .chat-input-area {
+        padding: 12px 16px 16px;
+      }
+      
+      .message-bubble {
+        padding: 14px 18px;
+      }
+      
+      .message-text {
+        font-size: 14px;
+        text-align: left;
+      }
+      
+      .dropdown-btn span {
+        font-size: 12px;
+      }
+    }
+    
+    /* ==================== */
+    /* Logo Grid Section Styles  */
+    /* ========================= */
+    
+    .logo-grid-section {
+      position: relative;
+      background: transparent;
+      padding: 16px 40px 100px;
+      overflow: visible;
+    }
+    
+    /* Gradient blob behind logos - positioned under the card */
+    .logos-gradient-blob {
+      position: absolute;
+      left: 50%;
+      bottom: -100px;
+      transform: translateX(-50%);
+      width: 1000px;
+      height: 600px;
+      background: linear-gradient(
+        135deg,
+        rgba(84, 152, 249, 0.35) 0%,
+        rgba(155, 123, 246, 0.3) 30%,
+        rgba(237, 46, 242, 0.35) 60%,
+        rgba(240, 65, 216, 0.25) 100%
+      );
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      animation: morph-shape-logos 9s ease-in-out infinite;
+    }
+    
+    @keyframes morph-shape-logos {
+      0% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translateX(-50%) scale(1) rotate(0deg);
+      }
+      33% {
+        border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+        transform: translateX(-45%) scale(1.08, 0.94) rotate(3deg);
+      }
+      66% {
+        border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+        transform: translateX(-55%) scale(0.94, 1.06) rotate(-2deg);
+      }
+      100% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translateX(-50%) scale(1) rotate(0deg);
+      }
+    }
+    
+    .logo-grid-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .logo-grid-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 50px 60px;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.04), 0px 1px 2px rgba(0,0,0,0.02);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .logo-grid-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0px 12px 24px rgba(84, 152, 249, 0.1), 0px 4px 8px rgba(0,0,0,0.06);
+    }
+    
+    .logo-grid-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #000000;
+      line-height: 44.8px;
+      margin-bottom: 40px;
+    }
+    
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 40px 30px;
+      align-items: center;
+      justify-items: center;
+    }
+    
+    .logo-grid-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .logo-grid-item:hover {
+      transform: scale(1.05);
+    }
+    
+    .logo-grid-item img {
+      max-width: 100px;
+      max-height: 40px;
+      object-fit: contain;
+    }
+    
+    @media (max-width: 900px) {
+      .logo-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px 20px;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .logo-grid-section {
+        padding: 60px 16px 80px;
+      }
+      
+      .logo-grid-card {
+        padding: 32px 24px;
+      }
+      
+      .logo-grid-title {
+        font-size: 22px;
+        line-height: 32px;
+      }
+      
+      .logo-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px 16px;
+      }
+      
+      .logo-grid-item img {
+        max-width: 70px;
+        max-height: 30px;
+      }
+    }
+    
+    /* ==================== */
+    /* Demo Section Styles  */
+    /* ==================== */
+    
+    .demo-section {
+      background: transparent;
+      padding: 56px 24px 60px;
+      position: relative;
+      overflow: visible;
+    }
+    
+    /* Extended gradient that flows from hero into demo */
+    .demo-section::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 700px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(155, 123, 246, 0.25) 0%,
+        rgba(84, 152, 249, 0.15) 30%,
+        rgba(237, 46, 242, 0.1) 50%,
+        transparent 70%
+      );
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    .demo-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .demo-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    
+    .demo-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      color: #0A0A0A;
+      line-height: 89.6px;
+      letter-spacing: -1.5px;
+      margin: 0 0 4px;
+    }
+    
+    .demo-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      color: #6E6E73;
+      line-height: 32px;
+    }
+    
+    .cards-container {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    
+    /* Gradient blob behind cards with magnetic effect */
+    .cards-gradient-blob {
+      position: absolute;
+      left: 50%;
+      top: 40%;
+      transform: translate(-50%, -50%);
+      width: 750px;
+      height: 450px;
+      background: linear-gradient(
+        135deg,
+        rgba(84, 152, 249, 0.45) 0%,
+        rgba(155, 123, 246, 0.4) 30%,
+        rgba(237, 46, 242, 0.45) 60%,
+        rgba(240, 65, 216, 0.35) 100%
+      );
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      animation: morph-shape-cards 7s ease-in-out infinite;
+      transition: transform 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    @keyframes morph-shape-cards {
+      0% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+      12.5% {
+        border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+        transform: translate(-45%, -55%) scale(1.1, 0.9) rotate(5deg);
+      }
+      25% {
+        border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+        transform: translate(-55%, -45%) scale(0.88, 1.12) rotate(-4deg);
+      }
+      37.5% {
+        border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%;
+        transform: translate(-48%, -56%) scale(1.08, 0.92) rotate(6deg);
+      }
+      50% {
+        border-radius: 60% 40% 55% 45% / 40% 60% 45% 55%;
+        transform: translate(-56%, -48%) scale(0.9, 1.1) rotate(-5deg);
+      }
+      62.5% {
+        border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+        transform: translate(-44%, -52%) scale(1.12, 0.88) rotate(4deg);
+      }
+      75% {
+        border-radius: 55% 45% 60% 40% / 45% 55% 40% 60%;
+        transform: translate(-52%, -44%) scale(0.92, 1.08) rotate(-6deg);
+      }
+      87.5% {
+        border-radius: 50% 50% 45% 55% / 55% 45% 55% 45%;
+        transform: translate(-50%, -54%) scale(1.05, 0.95) rotate(3deg);
+      }
+      100% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+    }
+    
+    /* Gradient fade overlay at bottom of cards */
+    .cards-fade {
+      position: absolute;
+      bottom: -20px;
+      left: -50px;
+      right: -50px;
+      height: 220px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 50%, rgba(255,255,255,1) 100%);
+      pointer-events: none;
+      z-index: 10;
+    }
+    
+    .plan-card {
+      width: 350px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid #E8E8EA;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.06), 0px 2px 4px rgba(0,0,0,0.03);
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .plan-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0px 12px 24px rgba(84, 152, 249, 0.1), 0px 4px 8px rgba(0,0,0,0.06);
+      border-color: #D1D1D6;
+    }
+    
+    .plan-card.recommended {
+      border: 2px solid #5498F9;
+    }
+    
+    .plan-card.recommended:hover {
+      box-shadow: 0px 12px 28px rgba(84, 152, 249, 0.18), 0px 4px 8px rgba(0,0,0,0.06);
+      border-color: #5498F9;
+    }
+    
+    /* Plan card styling */
+    .plan-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform, opacity;
+    }
+    
+    .plan-card:hover {
+      box-shadow: 0px 20px 40px rgba(84, 152, 249, 0.15), 0px 8px 16px rgba(0,0,0,0.08);
+      border-color: #D1D1D6;
+    }
+    
+    /* Card Header */
+    .card-header {
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid #E8E8EA;
+      position: relative;
+    }
+    
+    .card-header-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .provider-logo {
+      height: 36px;
+      width: auto;
+    }
+    
+    .partner-badge {
+      display: inline-flex;
+      padding: 2px 7px;
+      border-radius: 100px;
+      background: linear-gradient(135deg, #5498F9 0%, #9B7BF6 50%, #ED2EF2 100%);
+      font-size: 9px;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .best-match-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 5px 10px;
+      border-radius: 100px;
+      border: 1px solid #EE40D6;
+      box-shadow: 0px 2px 8px rgba(84, 152, 249, 0.3);
+      font-size: 11px;
+      font-weight: 600;
+      color: #0A0A0A;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: #FFFFFF;
+    }
+    
+    .plan-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0A0A0A;
+      line-height: 20.4px;
+      margin-bottom: 2px;
+    }
+    
+    .plan-description {
+      font-size: 12px;
+      font-weight: 400;
+      color: #6E6E73;
+      line-height: 15.6px;
+    }
+    
+    /* Card Pricing */
+    .card-pricing {
+      padding: 14px 18px 15px;
+      border-bottom: 1px solid #E8E8EA;
+      background: linear-gradient(135deg, rgba(84, 152, 249, 0.1) 0%, rgba(237, 46, 242, 0.1) 100%);
+    }
+    
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+    }
+    
+    .price {
+      font-size: 32px;
+      font-weight: 700;
+      color: #0A0A0A;
+      letter-spacing: -1px;
+    }
+    
+    .price-period {
+      font-size: 14px;
+      font-weight: 500;
+      color: #6E6E73;
+    }
+    
+    .price-note {
+      font-size: 11px;
+      font-weight: 400;
+      color: #6E6E73;
+      margin-top: 2px;
+    }
+    
+    /* Card Sliders */
+    .card-sliders {
+      padding: 13px 18px 14px;
+      border-bottom: 1px solid #E8E8EA;
+      background: #FFFFFF;
+    }
+    
+    .slider-row {
+      margin-bottom: 8px;
+    }
+    
+    .slider-row:last-child {
+      margin-bottom: 0;
+      padding-top: 8px;
+    }
+    
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    
+    .slider-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    
+    .slider-label-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: #48484A;
+    }
+    
+    .info-icon {
+      width: 13px;
+      height: 13px;
+      border-radius: 6.5px;
+      background: #E8E8EA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: #6E6E73;
+    }
+    
+    .slider-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0A0A0A;
+      transition: color 0.2s ease;
+    }
+    
+    .slider-value.highlight {
+      color: #ED2EF2;
+    }
+    
+    /* Interactive Slider Styles */
+    .slider-track-wrapper {
+      width: 100%;
+      margin-bottom: 5px;
+      position: relative;
+    }
+    
+    .custom-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 100px;
+      background: #E8E8EA;
+      outline: none;
+      cursor: pointer;
+    }
+    
+    /* Webkit (Chrome, Safari) track */
+    .custom-slider::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 100px;
+      background: linear-gradient(to right, 
+        #5498F9 0%, 
+        #9B7BF6 50%, 
+        #ED2EF2 100%);
+      background-size: var(--slider-progress, 0%) 100%;
+      background-repeat: no-repeat;
+      background-color: #E8E8EA;
+    }
+    
+    /* Firefox track */
+    .custom-slider::-moz-range-track {
+      width: 100%;
+      height: 4px;
+      border-radius: 100px;
+      background: #E8E8EA;
+    }
+    
+    .custom-slider::-moz-range-progress {
+      height: 4px;
+      border-radius: 100px;
+      background: linear-gradient(to right, #5498F9 0%, #9B7BF6 50%, #ED2EF2 100%);
+    }
+    
+    /* Webkit thumb */
+    .custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 2px solid #9B7BF6;
+      box-shadow: 0px 1px 3px rgba(0,0,0,0.1);
+      cursor: pointer;
+      margin-top: -4px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    
+    .custom-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0px 2px 6px rgba(155, 123, 246, 0.4);
+    }
+    
+    .custom-slider::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+      box-shadow: 0px 2px 8px rgba(155, 123, 246, 0.6);
+    }
+    
+    /* Firefox thumb */
+    .custom-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 2px solid #9B7BF6;
+      box-shadow: 0px 1px 3px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    
+    .custom-slider::-moz-range-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0px 2px 6px rgba(155, 123, 246, 0.4);
+    }
+    
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .slider-labels span {
+      font-size: 10px;
+      font-weight: 500;
+      color: #6E6E73;
+    }
+    
+    /* Card Coverage */
+    .card-coverage {
+      padding: 14px 18px;
+    }
+    
+    .coverage-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0A0A0A;
+      margin-bottom: 10px;
+    }
+    
+    .coverage-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .coverage-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+    }
+    
+    .coverage-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    
+    .coverage-icon.included {
+      background: rgba(16, 185, 129, 0.1);
+      color: #10B981;
+    }
+    
+    .coverage-icon.excluded {
+      background: rgba(239, 68, 68, 0.1);
+      color: #EF4444;
+    }
+    
+    .coverage-text {
+      font-size: 12px;
+      font-weight: 400;
+      color: #48484A;
+    }
+    
+    /* Card Actions */
+    .card-actions {
+      padding: 15px 18px 14px;
+      border-top: 1px solid #E8E8EA;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .btn-primary-gradient {
+      width: 100%;
+      padding: 10px 20px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #5498F9 0%, #9B7BF6 50%, #ED2EF2 100%);
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      cursor: pointer;
+      text-align: center;
+    }
+    
+    .btn-primary-dark {
+      width: 100%;
+      padding: 10px 20px;
+      border-radius: 9px;
+      border: none;
+      background: #0A0A0A;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      cursor: pointer;
+      text-align: center;
+    }
+    
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 20px;
+      border-radius: 9px;
+      border: 1px solid #E8E8EA;
+      background: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0A0A0A;
+      cursor: pointer;
+      text-align: center;
+    }
+    
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #48484A;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    
+    /* Card Promo Banner */
+    .card-promo {
+      padding: 9px 18px 8px;
+      border-top: 1px solid #E8E8EA;
+      background: linear-gradient(135deg, rgba(84, 152, 249, 0.1) 0%, rgba(237, 46, 242, 0.1) 100%);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    
+    .promo-icon {
+      width: 14px;
+      height: 14px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #5498F9 0%, #9B7BF6 50%, #ED2EF2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+    }
+    
+    .promo-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9B7BF6;
+    }
+    
+    /* Feature Pills */
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 20px;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .feature-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 20px;
+      background: #FFFFFF;
+      border-radius: 60px;
+      border-bottom: 1px solid #FDE7FA;
+      transition: box-shadow 0.3s ease;
+    }
+    
+    .feature-pill:hover {
+      box-shadow: 0 4px 16px rgba(84, 152, 249, 0.15);
+    }
+    
+    .feature-pill-check {
+      font-size: 18px;
+      font-weight: 700;
+      color: #10B981;
+    }
+    
+    .feature-pill-text {
+      font-size: 15px;
+      font-weight: 400;
+      color: #0A0A0A;
+      line-height: 22px;
+    }
+    
+    @media (max-width: 1100px) {
+      .cards-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cards-fade {
+        display: none;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .demo-section {
+        padding: 50px 16px 80px;
+      }
+      
+      .demo-title {
+        font-size: 36px;
+        line-height: 44px;
+        letter-spacing: -1px;
+      }
+      
+      .demo-subtitle {
+        font-size: 16px;
+        line-height: 24px;
+      }
+      
+      .plan-card {
+        width: 100%;
+        max-width: 350px;
+      }
+      
+      .feature-pills {
+        gap: 16px;
+        padding: 0 16px;
+      }
+      
+      .feature-pill {
+        padding: 16px 20px;
+      }
+      
+      .feature-pill-text {
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+    
+    /* ===== TESTIMONIALS SECTION ===== */
+    .testimonials-section {
+      position: relative;
+      background: transparent;
+      padding: 100px 0 80px;
+      overflow: hidden;
+      min-height: 620px;
+    }
+    
+    /* Decorative gradient blob (bottom-left purple wave) */
+    .testimonials-deco-blob {
+      position: absolute;
+      left: -300px;
+      bottom: -200px;
+      width: 1200px;
+      height: 600px;
+      background: radial-gradient(ellipse at 30% 60%, rgba(200, 80, 240, 0.35) 0%, rgba(180, 60, 220, 0.18) 30%, transparent 65%);
+      transform: rotate(20deg);
+      pointer-events: none;
+      filter: blur(60px);
+    }
+    
+    /* Decorative scribble shapes */
+    .testimonials-deco-scribble-blue {
+      position: absolute;
+      bottom: -4%;
+      left: 36%;
+      width: 243px;
+      height: 452px;
+      transform: rotate(-56deg);
+      pointer-events: none;
+      opacity: 0.5;
+    }
+    
+    .testimonials-deco-scribble-pink {
+      position: absolute;
+      top: 14%;
+      right: 16%;
+      width: 187px;
+      height: 250px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    
+    /* Woman photo */
+    .testimonials-photo {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 440px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    
+    .testimonials-photo img {
+      width: 100%;
+      height: 110%;
+      object-fit: cover;
+      object-position: top center;
+      filter: drop-shadow(30px 44px 74px rgba(84, 152, 249, 0.1));
+      transform: scaleX(-1) translateY(0);
+      transition: transform 0.1s ease-out;
+      will-change: transform;
+    }
+    
+    /* Content container */
+    .testimonials-container {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      z-index: 2;
+    }
+    
+    .testimonials-title {
+      font-size: 56px;
+      font-weight: 700;
+      color: #0A0A0A;
+      letter-spacing: -1.5px;
+      line-height: 89.6px;
+      text-align: left;
+      margin-bottom: 12px;
+      padding-left: 440px;
+    }
+    
+    .testimonials-subtitle {
+      font-size: 20px;
+      font-weight: 400;
+      color: #6E6E73;
+      line-height: 32px;
+      text-align: left;
+      padding-left: 440px;
+      margin-bottom: 40px;
+    }
+    
+    /* Cards track */
+    .testimonials-track-wrapper {
+      position: relative;
+      overflow: visible;
+      padding-left: 440px;
+    }
+    
+    .testimonials-track {
+      display: flex;
+      gap: 43px;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .testimonial-card {
+      flex-shrink: 0;
+      width: 496px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(84, 152, 249, 0.15);
+      border-radius: 16px;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.04), 0px 1px 2px rgba(0,0,0,0.02);
+      padding: 48px 49px 49px;
+      display: flex;
+      flex-direction: column;
+      gap: 23px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0px 8px 20px rgba(84, 152, 249, 0.12), 0px 4px 8px rgba(0,0,0,0.04);
+    }
+    
+    .testimonial-stars {
+      font-size: 16px;
+      font-weight: 400;
+      color: #0A0A0A;
+      letter-spacing: 2px;
+      line-height: 25.6px;
+    }
+    
+    .testimonial-quote {
+      font-size: 17px;
+      font-weight: 400;
+      color: #0A0A0A;
+      line-height: 27.2px;
+    }
+    
+    .testimonial-author {
+      padding-top: 9px;
+    }
+    
+    .testimonial-author-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0A0A0A;
+      line-height: 24px;
+    }
+    
+    .testimonial-author-location {
+      font-size: 14px;
+      font-weight: 400;
+      color: #6E6E73;
+      line-height: 22.4px;
+      margin-top: 3px;
+    }
+    
+    /* Navigation arrows */
+    .testimonials-nav {
+      display: flex;
+      gap: 14px;
+      margin-top: 32px;
+      padding-left: 440px;
+      justify-content: flex-start;
+    }
+    
+    .testimonials-nav-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid #E8E8EA;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.04);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .testimonials-nav-btn:hover {
+      background: #F5F5F7;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.08);
+    }
+    
+    .testimonials-nav-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: #0A0A0A;
+      stroke-width: 2;
+      fill: none;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .testimonials-photo {
+        display: none;
+      }
+      
+      .testimonials-title {
+        padding-left: 40px;
+        text-align: center;
+      }
+      
+      .testimonials-subtitle {
+        padding-left: 40px;
+        text-align: center;
+      }
+      
+      .testimonials-track-wrapper {
+        padding-left: 40px;
+      }
+      
+      .testimonials-nav {
+        padding-left: 40px;
+      }
+      
+      .testimonial-card {
+        width: 400px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .testimonials-section {
+        padding: 60px 0 50px;
+        min-height: auto;
+      }
+      
+      .testimonials-title {
+        font-size: 36px;
+        line-height: 44px;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+        padding-left: 16px;
+      }
+      
+      .testimonials-subtitle {
+        font-size: 16px;
+        line-height: 25.6px;
+        padding-left: 16px;
+        margin-bottom: 24px;
+      }
+      
+      .testimonials-track-wrapper {
+        padding-left: 16px;
+      }
+      
+      .testimonials-nav {
+        padding-left: 16px;
+      }
+      
+      .testimonial-card {
+        width: 300px;
+        padding: 30px;
+        gap: 16px;
+      }
+      
+      .testimonial-quote {
+        font-size: 15px;
+        line-height: 24px;
+      }
+      
+      .testimonials-track {
+        gap: 20px;
+      }
+    }
+    
+    /* ===== TRUST BAR SECTION ===== */
+    .trust-bar-section {
+      position: relative;
+      background: transparent;
+      padding: 120px 360px;
+      overflow: visible;
+    }
+    
+    /* Gradient blob at top, mostly under testimonials */
+    .trust-bar-blob {
+      position: absolute;
+      left: 50%;
+      top: -350px;
+      transform: translateX(-50%);
+      width: 1200px;
+      height: 600px;
+      background: linear-gradient(
+        135deg,
+        rgba(84, 152, 249, 0.18) 0%,
+        rgba(155, 123, 246, 0.15) 30%,
+        rgba(237, 46, 242, 0.18) 60%,
+        rgba(240, 65, 216, 0.12) 100%
+      );
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      animation: morph-shape-trust 10s ease-in-out infinite;
+    }
+    
+    @keyframes morph-shape-trust {
+      0% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+        transform: translateX(-48%) scale(1.05, 0.95);
+      }
+      100% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+    
+    .trust-bar-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 48px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    
+    .trust-bar-stat {
+      flex: 1;
+      min-width: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      position: relative;
+    }
+    
+    /* Divider lines between stats */
+    .trust-bar-stat:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1px;
+      height: 70%;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
+    }
+    
+    .trust-bar-number {
+      font-size: 60px;
+      font-weight: 700;
+      color: #0A0A0A;
+      letter-spacing: -2px;
+      line-height: 72px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    .trust-bar-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #6E6E73;
+      line-height: 25.6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    @media (max-width: 1100px) {
+      .trust-bar-section {
+        padding: 80px 40px;
+      }
+      
+      .trust-bar-container {
+        gap: 40px;
+      }
+      
+      .trust-bar-number {
+        font-size: 44px;
+        line-height: 72px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .trust-bar-section {
+        padding: 50px 20px;
+      }
+      
+      .trust-bar-container {
+        flex-wrap: wrap;
+        gap: 32px 24px;
+      }
+      
+      .trust-bar-stat {
+        flex: 0 0 calc(50% - 12px);
+      }
+      
+      .trust-bar-number {
+        font-size: 36px;
+        line-height: 56px;
+        letter-spacing: -1.5px;
+      }
+      
+      .trust-bar-label {
+        font-size: 14px;
+        line-height: 22px;
+      }
+    }
+    
+    /* ===== HOW IT WORKS SECTION ===== */
+    .how-it-works-section {
+      position: relative;
+      background: #FFFFFF;
+      padding: 119px 40px 160px;
+      overflow: hidden;
+    }
+    
+    .how-it-works-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .how-it-works-title {
+      font-size: 56px;
+      font-weight: 700;
+      color: #0A0A0A;
+      letter-spacing: -1.5px;
+      line-height: 89.6px;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .how-it-works-cards {
+      display: flex;
+      gap: 30px;
+      align-items: stretch;
+      width: 100%;
+    }
+    
+    .hiw-card {
+      flex: 1;
+      background: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.04), 0px 1px 2px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 45px 38px 49px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .hiw-card:hover {
+      /* Hover handled in .hiw-card.visible:hover */
+    }
+    
+    .hiw-card-icon {
+      width: 119px;
+      height: 119px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .hiw-card-icon img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    .hiw-card-icon.compare img {
+      transform: rotate(6deg);
+    }
+    
+    .hiw-card-icon.award img {
+      transform: scale(1.38);
+    }
+    
+    .hiw-card-title {
+      font-size: 24px;
+      font-weight: 600;
+      color: #0A0A0A;
+      line-height: 30px;
+      height: 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    
+    .hiw-card-desc {
+      font-size: 17px;
+      font-weight: 400;
+      color: #6E6E73;
+      line-height: 27.2px;
+      max-width: 345px;
+    }
+    
+    /* HIW Card scroll reveal animation */
+    .hiw-card {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.3s ease;
+    }
+    
+    .hiw-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .hiw-card.visible:hover {
+      transform: translateY(-6px);
+      box-shadow: 0px 12px 24px rgba(84, 152, 249, 0.1), 0px 4px 8px rgba(0,0,0,0.06);
+    }
+    
+    .hiw-card[data-index="0"].visible { transition-delay: 0s; }
+    .hiw-card[data-index="1"].visible { transition-delay: 0.15s; }
+    .hiw-card[data-index="2"].visible { transition-delay: 0.3s; }
+    
+    @media (max-width: 1100px) {
+      .how-it-works-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      
+      .hiw-card {
+        width: 100%;
+        max-width: 420px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .how-it-works-section {
+        padding: 70px 16px 100px;
+      }
+      
+      .how-it-works-title {
+        font-size: 36px;
+        line-height: 44px;
+        letter-spacing: -1px;
+      }
+      
+      .how-it-works-container {
+        gap: 40px;
+      }
+      
+      .hiw-card {
+        padding: 32px 24px 36px;
+      }
+      
+      .hiw-card-title {
+        font-size: 22px;
+        line-height: 28px;
+      }
+      
+      .hiw-card-desc {
+        font-size: 15px;
+        line-height: 24px;
+      }
+    }
+    
+    /* Gradient blob behind How It Works section */
+    .hiw-gradient-blob {
+      position: absolute;
+      left: 50%;
+      bottom: -100px;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: linear-gradient(
+        135deg,
+        rgba(84, 152, 249, 0.45) 0%,
+        rgba(155, 123, 246, 0.4) 30%,
+        rgba(237, 46, 242, 0.45) 60%,
+        rgba(240, 65, 216, 0.35) 100%
+      );
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      border-radius: 50%;
+      animation: morph-shape-hiw 8s ease-in-out infinite;
+    }
+    
+    @keyframes morph-shape-hiw {
+      0% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translateX(-50%) scale(1) rotate(0deg);
+      }
+      25% {
+        border-radius: 45% 55% 40% 60% / 60% 40% 55% 45%;
+        transform: translateX(-48%) scale(1.1, 0.9) rotate(4deg);
+      }
+      50% {
+        border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+        transform: translateX(-52%) scale(0.9, 1.1) rotate(-3deg);
+      }
+      75% {
+        border-radius: 40% 60% 45% 55% / 55% 45% 60% 40%;
+        transform: translateX(-50%) scale(1.05, 0.95) rotate(2deg);
+      }
+      100% {
+        border-radius: 60% 40% 55% 45% / 55% 45% 50% 50%;
+        transform: translateX(-50%) scale(1) rotate(0deg);
+      }
+    }
+    
+    /* ===== WHY/HOW/WHAT CARDS ===== */
+    .philosophy-cards-wrapper {
+      margin-top: 30px;
+      width: 100%;
+    }
+    
+    .philosophy-cards {
+      display: flex;
+      gap: 30px;
+      align-items: stretch;
+      width: 100%;
+    }
+    
+    .philosophy-card {
+      flex: 1;
+      background: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.04), 0px 1px 2px rgba(0,0,0,0.02);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .philosophy-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0px 12px 24px rgba(84, 152, 249, 0.1), 0px 4px 8px rgba(0,0,0,0.06);
+    }
+    
+    .philosophy-card-animation {
+      height: 180px;
+      background: #FAFAFB;
+      border-bottom: 1px solid #E8E8EA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    
+    .philosophy-card-content {
+      padding: 45px 38px 49px;
+      text-align: center;
+    }
+    
+    .philosophy-card-label {
+      font-size: 24px;
+      font-weight: 600;
+      color: #0A0A0A;
+      line-height: 30px;
+      margin-bottom: 12px;
+    }
+    
+    .philosophy-card-text {
+      font-size: 17px;
+      font-weight: 400;
+      color: #6E6E73;
+      line-height: 27.2px;
+      max-width: 345px;
+      margin: 0 auto;
+    }
+    
+    /* === WHY Animation: Option Pills === */
+    .why-animation {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .why-chat-bubble {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      font-size: 13px;
+      color: #6E6E73;
+      max-width: 200px;
+      text-align: center;
+    }
+    
+    .why-options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .why-option-pill {
+      padding: 10px 16px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1.5px solid #E8E8EA;
+      font-size: 13px;
+      font-weight: 500;
+      color: #0A0A0A;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    
+    .why-option-pill.selected {
+      background: linear-gradient(135deg, #5498F9 0%, #9B7BF6 100%);
+      border-color: transparent;
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+    
+    .why-option-pill.faded {
+      opacity: 0.5;
+      transform: scale(0.95);
+    }
+    
+    /* === HOW Animation: Chat Bubbles === */
+    .how-animation {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      max-width: 240px;
+    }
+    
+    .how-bubble {
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 12px;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    
+    .how-bubble.user {
+      background: linear-gradient(135deg, #5498F9 0%, #9B7BF6 100%);
+      color: #FFFFFF;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      max-width: 85%;
+    }
+    
+    .how-bubble.ai {
+      background: #FFFFFF;
+      color: #0A0A0A;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      max-width: 85%;
+    }
+    
+    .how-bubble.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .how-typing {
+      display: flex;
+      gap: 4px;
+      padding: 12px 16px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      opacity: 0;
+    }
+    
+    .how-typing.visible {
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+    
+    .how-typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #9B7BF6;
+      animation: typingBounce 1.4s infinite ease-in-out;
+    }
+    
+    .how-typing-dot:nth-child(1) { animation-delay: 0s; }
+    .how-typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .how-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+    
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-4px); }
+    }
+    
+    /* === WHAT Animation: Comparison Cards === */
+    .what-animation {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    
+    .what-mini-card {
+      width: 80px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      border: 1.5px solid #E8E8EA;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      transform: translateY(20px) scale(0.9);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .what-mini-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    
+    .what-mini-card.winner {
+      border-color: #5498F9;
+      box-shadow: 0 4px 16px rgba(84, 152, 249, 0.25);
+      transform: translateY(-8px) scale(1.05);
+    }
+    
+    .what-mini-card-logo {
+      width: 37px;
+      height: 18px;
+      background: linear-gradient(90deg, #E8E8EA 0%, #D1D1D6 100%);
+      border-radius: 3px;
+    }
+    
+    .what-mini-card.winner .what-mini-card-logo {
+      background: linear-gradient(135deg, #5498F9 0%, #9B7BF6 100%);
+    }
+    
+    .what-mini-card-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0A0A0A;
+    }
+    
+    .what-mini-card-label {
+      font-size: 9px;
+      color: #6E6E73;
+    }
+    
+    .what-best-badge {
+      position: absolute;
+      top: -8px;
+      background: linear-gradient(135deg, #5498F9 0%, #9B7BF6 100%);
+      color: #FFFFFF;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .what-mini-card.winner .what-best-badge {
+      opacity: 1;
+      transform: scale(1);
+      transition-delay: 0.3s;
+    }
+    
+    .what-mini-card {
+      position: relative;
+    }
+    
+    @media (max-width: 1100px) {
+      .philosophy-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
+      }
+      
+      .philosophy-card {
+        width: 100%;
+        max-width: 420px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .philosophy-cards-wrapper {
+        margin-top: 20px;
+      }
+      
+      .philosophy-card-animation {
+        height: 150px;
+      }
+      
+      .philosophy-card-content {
+        padding: 20px 24px 24px;
+      }
+      
+      .philosophy-card-label {
+        font-size: 12px;
+      }
+      
+      .philosophy-card-text {
+        font-size: 15px;
+        line-height: 24px;
+      }
+    }
+    
+    /* ===== FINAL CTA SECTION ===== */
+    .final-cta-section {
+      position: relative;
+      background: #0A0A0A;
+      padding: 160px 40px;
+      overflow: hidden;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Purple blob bottom-left */
+    .final-cta-blob-purple {
+      position: absolute;
+      left: -400px;
+      bottom: -300px;
+      width: 1200px;
+      height: 900px;
+      background: radial-gradient(ellipse at 40% 50%, rgba(160, 40, 200, 0.35) 0%, rgba(140, 20, 180, 0.15) 35%, transparent 65%);
+      transform: rotate(20deg);
+      pointer-events: none;
+      filter: blur(80px);
+    }
+    
+    /* Blue blob top-right */
+    .final-cta-blob-blue {
+      position: absolute;
+      right: -200px;
+      top: -400px;
+      width: 1000px;
+      height: 1000px;
+      background: radial-gradient(ellipse at 60% 40%, rgba(25, 100, 246, 0.45) 0%, rgba(25, 100, 246, 0.15) 35%, transparent 60%);
+      transform: rotate(49deg);
+      pointer-events: none;
+      filter: blur(80px);
+    }
+    
+    .final-cta-container {
+      position: relative;
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      z-index: 1;
+    }
+    
+    .final-cta-title {
+      font-size: 56px;
+      font-weight: 700;
+      color: #FAFAFB;
+      letter-spacing: -1.5px;
+      line-height: 89.6px;
+      text-align: center;
+    }
+    
+    .final-cta-title .gradient-text {
+      background: linear-gradient(90deg, rgba(25, 146, 246, 0.7) 58%, rgba(237, 46, 242, 0.7) 83%), linear-gradient(90deg, #FAFAFB, #FAFAFB);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .final-cta-subtitle {
+      font-size: 22px;
+      font-weight: 400;
+      color: #D1D1D6;
+      line-height: 35.2px;
+      text-align: center;
+    }
+    
+    .final-cta-buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      padding-top: 49px;
+    }
+    
+    .final-cta-btn-primary {
+      position: relative;
+      border-radius: 12px;
+      padding: 3px;
+      background: linear-gradient(90deg, #1992F6, #ED2EF2);
+      cursor: pointer;
+      border: none;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.06), 0px 2px 4px rgba(0,0,0,0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .final-cta-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0px 6px 16px rgba(25, 146, 246, 0.3), 0px 3px 6px rgba(237, 46, 242, 0.2);
+    }
+    
+    .final-cta-btn-primary span {
+      display: block;
+      background: #0A0A0A;
+      border-radius: 9px;
+      padding: 21px 45px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 25.6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    .final-cta-btn-secondary {
+      background: transparent;
+      border: 1px solid #E8E8EA;
+      border-radius: 12px;
+      padding: 24px 49px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #FAFAFB;
+      line-height: 25.6px;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease;
+    }
+    
+    .final-cta-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    
+    @media (max-width: 768px) {
+      .final-cta-section {
+        padding: 100px 16px;
+        min-height: 400px;
+      }
+      
+      .final-cta-title {
+        font-size: 36px;
+        line-height: 44px;
+        letter-spacing: -1px;
+      }
+      
+      .final-cta-subtitle {
+        font-size: 18px;
+        line-height: 28px;
+      }
+      
+      .final-cta-buttons {
+        flex-direction: column;
+        padding-top: 32px;
+        width: 100%;
+      }
+      
+      .final-cta-btn-primary,
+      .final-cta-btn-secondary {
+        width: 100%;
+      }
+      
+      .final-cta-btn-primary span {
+        padding: 18px 32px;
+      }
+      
+      .final-cta-btn-secondary {
+        padding: 20px 32px;
+      }
+    }
+    
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #0A0A0A;
+      padding: 80px 40px;
+      position: relative;
+    }
+    
+    .site-footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #5498F9 0%, #9B7BF6 50%, #ED2EF2 100%);
+    }
+    
+    .footer-container {
+      max-width: 1136px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 31px;
+    }
+    
+    .footer-links {
+      display: flex;
+      gap: 48px;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .footer-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #6E6E73;
+      line-height: 22.4px;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    
+    .footer-links a:hover {
+      color: #FAFAFB;
+    }
+    
+    .footer-legal {
+      font-size: 13px;
+      font-weight: 400;
+      color: #999999;
+      line-height: 23.4px;
+      text-align: center;
+      max-width: 800px;
+    }
+    
+    @media (max-width: 768px) {
+      .site-footer {
+        padding: 50px 16px;
+      }
+      
+      .footer-links {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      
+      .footer-legal {
+        font-size: 12px;
+        line-height: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <img 
+        class="logo" 
+        src="images/logo-konkrd.svg" 
+        alt="Konkrd - Life Admin Conquered."
+      >
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Main evolving gradient shape behind chatbox -->
+    <div class="bg-gradient-center"></div>
+    <!-- Subtle accent blobs -->
+    <div class="bg-blob-top-right"></div>
+    <div class="bg-blob-mid-left"></div>
+    
+    <div class="hero-container">
+      <!-- Hero Top Content - badge, heading, subtitle -->
+      <div class="hero-top" id="heroTop">
+        <!-- AI-Powered Badge -->
+        <div class="badge-wrapper">
+          <div class="ai-badge">
+            <span>AI-Powered Chat</span>
+          </div>
+        </div>
+        
+        <!-- Main Heading -->
+        <div class="heading">
+          <h1>
+            Meet the AI that actually<br>
+            gets <span class="gradient-text">health insurance</span> right.
+          </h1>
+        </div>
+        
+        <!-- Subtitle -->
+        <p class="subtitle">
+          Every policy. Every fund. Matched to your life in minutes. Start comparing now.
+        </p>
+        
+        <!-- Hero CTA Buttons (Frame 1 - shown initially) -->
+        <div class="hero-cta-buttons" id="heroCTAButtons">
+          <button class="hero-btn-primary" id="btnFindPolicy">Find Your Perfect Policy</button>
+          <button class="hero-btn-secondary" id="btnNewToHealth">New to Health Insurance?</button>
+        </div>
+        
+        <!-- Trustpilot for buttons state (Frame 1) -->
+        <div class="trustpilot-rating trustpilot-initial" id="trustpilotInitial">
+          <div class="trustpilot-stars">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+          </div>
+          <span class="trustpilot-score">4.9</span>
+          <span class="trustpilot-text">out of 5 based on</span>
+          <span class="trustpilot-reviews">2,847 reviews</span>
+          <svg class="trustpilot-logo" width="80" height="20" viewBox="0 0 80 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.5 8.2H11.2L9.3 2.5L7.4 8.2H1L6.1 11.8L4.2 17.5L9.3 13.8L14.4 17.5L12.5 11.8L17.5 8.2Z" fill="#00B67A"/>
+            <path d="M12.8 13.2L12.5 11.8L9.3 13.8L12.8 13.2Z" fill="#005128"/>
+            <text x="22" y="14" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0A0A0A">Trustpilot</text>
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Chat Wrapper with 3D Icons (Frame 2 - hidden initially) -->
+      <div class="chat-wrapper">
+        <!-- 3D Icons positioned around the chat box -->
+        <img 
+          class="icon-3d icon-3d-left" 
+          src="images/chat-icon.png" 
+          alt=""
+        >
+        <img 
+          class="icon-3d icon-3d-right" 
+          src="images/compare-icon.png" 
+          alt=""
+        >
+        
+        <!-- Chat Container -->
+        <div class="chat-container">
+          <!-- Chat Header -->
+          <div class="chat-header">
+            <div class="gradient-icon large">
+              <img 
+                src="images/chat-avatar.svg" 
+                alt=""
+              >
+            </div>
+            <div class="chat-header-info">
+              <div class="chat-header-title">Konkrd Assistant</div>
+              <div class="chat-header-status">
+                <div class="status-dot"></div>
+                <span class="status-text">Online now</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Chat Body -->
+          <div class="chat-body">
+            <div class="message-row" id="botMessageRow" style="opacity: 0; transform: translateY(8px);">
+              <div class="gradient-icon small">
+                <img 
+                  src="images/chat-avatar.svg" 
+                  alt=""
+                >
+              </div>
+              <div class="message-bubble">
+                <div class="typing-indicator" id="typingIndicator">
+                  <span class="typing-dot"></span>
+                  <span class="typing-dot"></span>
+                  <span class="typing-dot"></span>
+                </div>
+                <p class="message-text" id="botMessageText" style="display: none;"></p>
+              </div>
+            </div>
+            
+            <!-- Quick reply chips (appear after bot message) -->
+            <div class="quick-replies" id="quickReplies" style="display: none;">
+              <span class="quick-reply-chip">🙋 Just me</span>
+              <span class="quick-reply-chip">👫 Me + partner</span>
+              <span class="quick-reply-chip">👨‍👩‍👧 Family</span>
+            </div>
+          </div>
+          
+          <!-- Chat Input -->
+          <div class="chat-input-area">
+            <div class="input-wrapper-large">
+              <textarea 
+                class="text-input-large" 
+                placeholder="Ask anything..."
+                rows="2"
+              ></textarea>
+              <div class="input-bottom-row">
+                <div class="input-action-buttons">
+                  <button class="action-btn-small">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M14 10V12.6667C14 13.0203 13.8595 13.3594 13.6095 13.6095C13.3594 13.8595 13.0203 14 12.6667 14H3.33333C2.97971 14 2.64057 13.8595 2.39052 13.6095C2.14048 13.3594 2 13.0203 2 12.6667V10" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M11.3333 5.33333L8 2L4.66667 5.33333" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M8 2V10" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Upload Policy</span>
+                  </button>
+                  <button class="action-btn-small">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M7.33333 12.6667C10.2789 12.6667 12.6667 10.2789 12.6667 7.33333C12.6667 4.38781 10.2789 2 7.33333 2C4.38781 2 2 4.38781 2 7.33333C2 10.2789 4.38781 12.6667 7.33333 12.6667Z" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M14 14L11.1 11.1" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Search Cover</span>
+                  </button>
+                </div>
+                <button class="submit-btn">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Trustpilot Rating (appears with chatbox) -->
+        <div class="trustpilot-rating">
+          <div class="trustpilot-stars">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 1L12.39 6.26L18 7.27L14 11.14L14.76 17L10 14.27L5.24 17L6 11.14L2 7.27L7.61 6.26L10 1Z" fill="#00B67A"/>
+            </svg>
+          </div>
+          <span class="trustpilot-score">4.9</span>
+          <span class="trustpilot-text">out of 5 based on</span>
+          <span class="trustpilot-reviews">2,847 reviews</span>
+          <svg class="trustpilot-logo" width="80" height="20" viewBox="0 0 80 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.5 8.2H11.2L9.3 2.5L7.4 8.2H1L6.1 11.8L4.2 17.5L9.3 13.8L14.4 17.5L12.5 11.8L17.5 8.2Z" fill="#00B67A"/>
+            <path d="M12.8 13.2L12.5 11.8L9.3 13.8L12.8 13.2Z" fill="#005128"/>
+            <text x="22" y="14" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#0A0A0A">Trustpilot</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Section -->
+  <section class="demo-section">
+    <div class="demo-container">
+      <!-- Header -->
+      <div class="demo-header">
+        <h2 class="demo-title">Thousands of policies. One perfect match.</h2>
+        <p class="demo-subtitle">Our AI compares every major Australian fund against what you actually need.<br>Honest prices. Complete coverage.</p>
+      </div>
+      
+      <!-- Cards Container -->
+      <div class="cards-container" id="cardsContainer">
+        <!-- Gradient blob behind cards -->
+        <div class="cards-gradient-blob" id="cardsGradientBlob"></div>
+        
+        <!-- Card 1: Recommended (AIA) -->
+        <div class="plan-card recommended" data-reveal-delay="0">
+          <div class="card-header">
+            <div class="card-header-top">
+              <img class="provider-logo" src="images/logo-aia-colour.svg" alt="AIA" style="width: 58px; height: 36px;">
+              <span class="partner-badge">Partner</span>
+            </div>
+            <span class="best-match-badge">Best Match</span>
+            <h3 class="plan-name">AIA Accident Only Basic</h3>
+            <p class="plan-description">Affordable hospital cover that provides a handful of useful services</p>
+          </div>
+          
+          <div class="card-pricing">
+            <div class="price-row">
+              <span class="price" data-card-price="1" data-base-price="249.39">$249.39</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="price-note">Based on your profile</p>
+          </div>
+          
+          <div class="card-sliders">
+            <div class="slider-row">
+              <div class="slider-header">
+                <div class="slider-label">
+                  <span class="slider-label-text">Hospital Excess</span>
+                  <span class="info-icon">i</span>
+                </div>
+                <span class="slider-value highlight" data-slider-value="excess-1">$250</span>
+              </div>
+              <div class="slider-track-wrapper">
+                <input type="range" class="custom-slider" data-card="1" data-type="excess" id="excess-1" min="250" max="750" step="250" value="250" data-highlight="true">
+              </div>
+              <div class="slider-labels">
+                <span>$250</span>
+                <span>$500</span>
+                <span>$750</span>
+              </div>
+            </div>
+            
+            <div class="slider-row">
+              <div class="slider-header">
+                <div class="slider-label">
+                  <span class="slider-label-text">Extras Calculator</span>
+                  <span class="info-icon">i</span>
+                </div>
+                <span class="slider-value highlight" data-slider-value="extras-1">$250</span>
+              </div>
+              <div class="slider-track-wrapper">
+                <input type="range" class="custom-slider" data-card="1" data-type="extras" id="extras-1" min="100" max="500" step="50" value="250" data-highlight="true">
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-coverage">
+            <h4 class="coverage-title">What's Covered</h4>
+            <ul class="coverage-list">
+              <li class="coverage-item">
+                <span class="coverage-icon included">✓</span>
+                <span class="coverage-text">General Dental</span>
+              </li>
+              <li class="coverage-item">
+                <span class="coverage-icon included">✓</span>
+                <span class="coverage-text">Optical</span>
+              </li>
+              <li class="coverage-item">
+                <span class="coverage-icon excluded">✕</span>
+                <span class="coverage-text">Joint Reconstructions</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="card-actions">
+            <button class="btn-primary-gradient">Buy Now</button>
+            <button class="btn-secondary">Send a Quote</button>
+            <button class="btn-link">📄 Download Policy Brochure</button>
+          </div>
+          
+          <div class="card-promo">
+            <span class="promo-icon">🎁</span>
+            <span class="promo-text">Join now and receive 6 weeks for free</span>
+          </div>
+        </div>
+        
+        <!-- Card 2: Standard (BUPA) -->
+        <div class="plan-card" data-reveal-delay="150">
+          <div class="card-header">
+            <div class="card-header-top">
+              <img class="provider-logo" src="images/logo-bupa-colour.svg" alt="Bupa" style="height: 36px; width: 36px;">
+            </div>
+            <h3 class="plan-name">BUPA Basic Plus</h3>
+            <p class="plan-description">Comprehensive cover with a wider range of treatment options included</p>
+          </div>
+          
+          <div class="card-pricing">
+            <div class="price-row">
+              <span class="price" data-card-price="2" data-base-price="312.50">$312.50</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="price-note">Based on your profile</p>
+          </div>
+          
+          <div class="card-sliders">
+            <div class="slider-row">
+              <div class="slider-header">
+                <div class="slider-label">
+                  <span class="slider-label-text">Hospital Excess</span>
+                  <span class="info-icon">i</span>
+                </div>
+                <span class="slider-value" data-slider-value="excess-2">$500</span>
+              </div>
+              <div class="slider-track-wrapper">
+                <input type="range" class="custom-slider" data-card="2" data-type="excess" id="excess-2" min="250" max="750" step="250" value="500">
+              </div>
+              <div class="slider-labels">
+                <span>$250</span>
+                <span>$500</span>
+                <span>$750</span>
+              </div>
+            </div>
+            
+            <div class="slider-row">
+              <div class="slider-header">
+                <div class="slider-label">
+                  <span class="slider-label-text">Extras Calculator</span>
+                  <span class="info-icon">i</span>
+                </div>
+                <span class="slider-value" data-slider-value="extras-2">$350</span>
+              </div>
+              <div class="slider-track-wrapper">
+                <input type="range" class="custom-slider" data-card="2" data-type="extras" id="extras-2" min="100" max="500" step="50" value="350">
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-coverage">
+            <h4 class="coverage-title">What's Covered</h4>
+            <ul class="coverage-list">
+              <li class="coverage-item">
+                <span class="coverage-icon included">✓</span>
+                <span class="coverage-text">General Dental</span>
+              </li>
+              <li class="coverage-item">
+                <span class="coverage-icon included">✓</span>
+                <span class="coverage-text">Optical</span>
+              </li>
+              <li class="coverage-item">
+                <span class="coverage-icon included">✓</span>
+                <span class="coverage-text">Joint Reconstructions</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="card-actions">
+            <button class="btn-primary-dark">Buy Now</button>
+            <button class="btn-secondary">Send a Quote</button>
+            <button class="btn-link">📄 Download Policy Brochure</button>
+          </div>
+        </div>
+        
+        <!-- Card 3: Budget (AAMI) -->
+        <div class="plan-card" data-reveal-delay="300">
+          <div class="card-header">
+            <div class="card-header-top">
+              <img class="provider-logo" src="images/logo-aami-colour.svg" alt="AAMI" style="width: 67px; height: 36px;">
+            </div>
+            <h3 class="plan-name">AAMI Starter Hospital</h3>
+            <p class="plan-description">Essential hospital cover at the most affordable price point available</p>
+          </div>
+          
+          <div class="card-pricing">
+            <div class="price-row">
+              <span class="price" data-card-price="3" data-base-price="189.20">$189.20</span>
+              <span class="price-period">/month</span>
+            </div>
+            <p class="price-note">Based on your profile</p>
+          </div>
+          
+          <div class="card-sliders">
+            <div class="slider-row">
+              <div class="slider-header">
+                <div class="slider-label">
+                  <span class="slider-label-text">Hospital Excess</span>
+                  <span class="info-icon">i</span>
+                </div>
+                <span class="slider-value" data-slider-value="excess-3">$750</span>
+              </div>
+              <div class="slider-track-wrapper">
+                <input type="range" class="custom-slider" data-card="3" data-type="excess" id="excess-3" min="250" max="750" step="250" value="750">
+              </div>
+              <div class="slider-labels">
+                <span>$250</span>
+                <span>$500</span>
+                <span>$750</span>
+              </div>
+            </div>
+            
+            <div class="slider-row">
+              <div class="slider-header">
+                <div class="slider-label">
+                  <span class="slider-label-text">Extras Calculator</span>
+                  <span class="info-icon">i</span>
+                </div>
+                <span class="slider-value" data-slider-value="extras-3">$150</span>
+              </div>
+              <div class="slider-track-wrapper">
+                <input type="range" class="custom-slider" data-card="3" data-type="extras" id="extras-3" min="100" max="500" step="50" value="150">
+              </div>
+            </div>
+          </div>
+          
+          <div class="card-coverage">
+            <h4 class="coverage-title">What's Covered</h4>
+            <ul class="coverage-list">
+              <li class="coverage-item">
+                <span class="coverage-icon included">✓</span>
+                <span class="coverage-text">General Dental</span>
+              </li>
+              <li class="coverage-item">
+                <span class="coverage-icon excluded">✕</span>
+                <span class="coverage-text">Optical</span>
+              </li>
+              <li class="coverage-item">
+                <span class="coverage-icon excluded">✕</span>
+                <span class="coverage-text">Joint Reconstructions</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="card-actions">
+            <button class="btn-primary-dark">Buy Now</button>
+            <button class="btn-secondary">Send a Quote</button>
+            <button class="btn-link">📄 Download Policy Brochure</button>
+          </div>
+        </div>
+        
+        <!-- Fade overlay -->
+        <div class="cards-fade"></div>
+      </div>
+      
+      <!-- Feature Pills -->
+      <div class="feature-pills">
+        <div class="feature-pill">
+          <span class="feature-pill-check">✓</span>
+          <span class="feature-pill-text">Personalized recommendations based on your actual needs</span>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-pill-check">✓</span>
+          <span class="feature-pill-text">Side-by-side comparisons with plain English explanations</span>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-pill-check">✓</span>
+          <span class="feature-pill-text">Every provider and plan in Australia included</span>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-pill-check">✓</span>
+          <span class="feature-pill-text">No hidden costs or surprise exclusions</span>
+        </div>
+        <div class="feature-pill">
+          <span class="feature-pill-check">✓</span>
+          <span class="feature-pill-text">Save your chat and come back anytime</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logo Grid Section -->
+  <section class="logo-grid-section">
+    <!-- Gradient blob -->
+    <div class="logos-gradient-blob"></div>
+    
+    <div class="logo-grid-container">
+      <div class="logo-grid-card">
+        <h2 class="logo-grid-title">We compare every major Australian health fund</h2>
+        <div class="logo-grid">
+          <!-- Row 1 -->
+          <div class="logo-grid-item"><img src="images/logo-bupa-colour.svg" alt="Bupa"></div>
+          <div class="logo-grid-item"><img src="images/logo-nib-colour.svg" alt="NIB"></div>
+          <div class="logo-grid-item"><img src="images/logo-aami-colour.svg" alt="AAMI"></div>
+          <div class="logo-grid-item"><img src="images/logo-ing-colour.svg" alt="ING"></div>
+          <div class="logo-grid-item"><img src="images/logo-frank-colour.svg" alt="Frank"></div>
+          <div class="logo-grid-item"><img src="images/logo-aia-colour.svg" alt="AIA"></div>
+          <!-- Row 2 -->
+          <div class="logo-grid-item"><img src="images/logo-aia-colour.svg" alt="AIA"></div>
+          <div class="logo-grid-item"><img src="images/logo-frank-colour.svg" alt="Frank"></div>
+          <div class="logo-grid-item"><img src="images/logo-bupa-colour.svg" alt="Bupa"></div>
+          <div class="logo-grid-item"><img src="images/logo-nib-colour.svg" alt="NIB"></div>
+          <div class="logo-grid-item"><img src="images/logo-aami-colour.svg" alt="AAMI"></div>
+          <div class="logo-grid-item"><img src="images/logo-ing-colour.svg" alt="ING"></div>
+          <!-- Row 3 -->
+          <div class="logo-grid-item"><img src="images/logo-ing-colour.svg" alt="ING"></div>
+          <div class="logo-grid-item"><img src="images/logo-aami-colour.svg" alt="AAMI"></div>
+          <div class="logo-grid-item"><img src="images/logo-aia-colour.svg" alt="AIA"></div>
+          <div class="logo-grid-item"><img src="images/logo-frank-colour.svg" alt="Frank"></div>
+          <div class="logo-grid-item"><img src="images/logo-bupa-colour.svg" alt="Bupa"></div>
+          <div class="logo-grid-item"><img src="images/logo-nib-colour.svg" alt="NIB"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <!-- Decorative elements -->
+    <div class="testimonials-deco-blob"></div>
+    <img class="testimonials-deco-scribble-blue" src="images/testimonial-shape-blue.png" alt="">
+    <img class="testimonials-deco-scribble-pink" src="images/testimonial-shape-pink.png" alt="">
+    
+    <!-- Woman photo -->
+    <div class="testimonials-photo">
+      <img src="images/testimonial-woman.png" alt="">
+    </div>
+    
+    <div class="testimonials-container">
+      <h2 class="testimonials-title">Already trusted by hundreds of Australians.</h2>
+      <p class="testimonials-subtitle">People finding better cover and paying less. Without the runaround from comparison sites.</p>
+      
+      <div class="testimonials-track-wrapper">
+        <div class="testimonials-track" id="testimonials-track">
+          <!-- Card 1 -->
+          <div class="testimonial-card">
+            <span class="testimonial-stars">★★★★★</span>
+            <p class="testimonial-quote">"finally, someone gets it. Just chatting about what I need instead of checkboxes I don't understand. The AI explained everything in plain English."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-name">Mark L.</div>
+              <div class="testimonial-author-location">Melbourne, VIC</div>
+            </div>
+          </div>
+          
+          <!-- Card 2 -->
+          <div class="testimonial-card">
+            <span class="testimonial-stars">★★★★★</span>
+            <p class="testimonial-quote">"Switched from Medibank to a better plan in under 5 minutes. The comparison was crystal clear and I'm paying less for more cover. Absolute game changer."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-name">Sarah K.</div>
+              <div class="testimonial-author-location">Brisbane, QLD</div>
+            </div>
+          </div>
+          
+          <!-- Card 4 -->
+          <div class="testimonial-card">
+            <span class="testimonial-stars">★★★★★</span>
+            <p class="testimonial-quote">"As someone who just moved to Australia, health insurance was overwhelming. This made it feel like chatting to a knowledgeable friend. Highly recommend."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-name">James W.</div>
+              <div class="testimonial-author-location">Perth, WA</div>
+            </div>
+          </div>
+          
+          <!-- Card 5 -->
+          <div class="testimonial-card">
+            <span class="testimonial-stars">★★★★★</span>
+            <p class="testimonial-quote">"My old provider kept raising premiums with zero explanation. Konkrd showed me I was overpaying by $80 a month for cover I didn't even need. Wish I'd found this sooner."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-name">Lisa M.</div>
+              <div class="testimonial-author-location">Adelaide, SA</div>
+            </div>
+          </div>
+          
+          <!-- Card 6 -->
+          <div class="testimonial-card">
+            <span class="testimonial-stars">★★★★★</span>
+            <p class="testimonial-quote">"I asked it really specific questions about pregnancy cover and gap fees. It actually understood what I was asking and gave me straight answers. No other comparison site does that."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-name">Emma D.</div>
+              <div class="testimonial-author-location">Hobart, TAS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Navigation arrows -->
+      <div class="testimonials-nav">
+        <button class="testimonials-nav-btn" id="testimonials-prev" aria-label="Previous testimonial">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button class="testimonials-nav-btn" id="testimonials-next" aria-label="Next testimonial">
+          <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"></polyline></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar Section -->
+  <section class="trust-bar-section">
+    <!-- Gradient blob at top, mostly under testimonials -->
+    <div class="trust-bar-blob"></div>
+    
+    <div class="trust-bar-container">
+      <div class="trust-bar-stat">
+        <span class="trust-bar-number" data-count-to="100" data-suffix="+">0</span>
+        <span class="trust-bar-label">Plans Compared</span>
+      </div>
+      <div class="trust-bar-stat">
+        <span class="trust-bar-number" data-count-to="2" data-suffix=" Min">0</span>
+        <span class="trust-bar-label">Average Chat Time</span>
+      </div>
+      <div class="trust-bar-stat">
+        <span class="trust-bar-number" data-count-to="450" data-prefix="$">0</span>
+        <span class="trust-bar-label">Avg. Yearly Savings</span>
+      </div>
+      <div class="trust-bar-stat">
+        <span class="trust-bar-number" data-count-to="0" data-suffix="">0</span>
+        <span class="trust-bar-label">Pushy Sales Calls</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works-section">
+    <!-- Gradient blob -->
+    <div class="hiw-gradient-blob"></div>
+    
+    <div class="how-it-works-container">
+      <h2 class="how-it-works-title">Ridiculously Simple</h2>
+      
+      <div class="how-it-works-cards">
+        <!-- Step 1 -->
+        <div class="hiw-card" data-index="0">
+          <div class="hiw-card-icon">
+            <img src="images/chat-icon.png" alt="Chat icon">
+          </div>
+          <h3 class="hiw-card-title">1. Answer a Few Questions</h3>
+          <p class="hiw-card-desc">Just chat naturally about what you need. The AI asks smart follow-up questions to understand your situation.</p>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="hiw-card" data-index="1">
+          <div class="hiw-card-icon compare">
+            <img src="images/compare-icon.png" alt="Compare icon">
+          </div>
+          <h3 class="hiw-card-title">2. Get Your Matches</h3>
+          <p class="hiw-card-desc">AI instantly compares every plan in Australia and shows you the top 3 that fit your needs and budget.</p>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="hiw-card" data-index="2">
+          <div class="hiw-card-icon award">
+            <img src="images/award-icon.png" alt="Award icon">
+          </div>
+          <h3 class="hiw-card-title">3. Choose &amp; Switch<br>(Or Save &amp; Come back!)</h3>
+          <p class="hiw-card-desc">Review the details, ask any questions, and switch when you're ready. Or save it and come back later. Zero pressure.</p>
+        </div>
+      </div>
+      
+      <!-- Why/How/What Cards -->
+      <div class="philosophy-cards-wrapper">
+        <div class="philosophy-cards">
+          
+          <!-- WHY Card -->
+          <div class="philosophy-card" id="whyCard">
+            <div class="philosophy-card-animation">
+              <div class="why-animation">
+                <div class="why-chat-bubble">Who's this cover for?</div>
+                <div class="why-options">
+                  <span class="why-option-pill" data-option="1">🙋 Just me</span>
+                  <span class="why-option-pill" data-option="2">👫 Me + partner</span>
+                  <span class="why-option-pill" data-option="3">👨‍👩‍👧 Family</span>
+                </div>
+              </div>
+            </div>
+            <div class="philosophy-card-content">
+              <span class="philosophy-card-label">Why</span>
+              <p class="philosophy-card-text">You deserve control over decisions that affect your money and your life.</p>
+            </div>
+          </div>
+          
+          <!-- HOW Card -->
+          <div class="philosophy-card" id="howCard">
+            <div class="philosophy-card-animation">
+              <div class="how-animation">
+                <div class="how-bubble user">I need cover for my family of 4</div>
+                <div class="how-typing">
+                  <span class="how-typing-dot"></span>
+                  <span class="how-typing-dot"></span>
+                  <span class="how-typing-dot"></span>
+                </div>
+                <div class="how-bubble ai">Got it! Any pre-existing conditions I should know about?</div>
+              </div>
+            </div>
+            <div class="philosophy-card-content">
+              <span class="philosophy-card-label">How</span>
+              <p class="philosophy-card-text">No forms. No phone queues. Just a conversation that actually understands what you need.</p>
+            </div>
+          </div>
+          
+          <!-- WHAT Card -->
+          <div class="philosophy-card" id="whatCard">
+            <div class="philosophy-card-animation">
+              <div class="what-animation">
+                <div class="what-mini-card" data-card="1">
+                  <div class="what-mini-card-logo"></div>
+                  <span class="what-mini-card-price">$142/mo</span>
+                  <span class="what-mini-card-label">Good</span>
+                </div>
+                <div class="what-mini-card" data-card="2">
+                  <div class="what-best-badge">Best Match</div>
+                  <div class="what-mini-card-logo"></div>
+                  <span class="what-mini-card-price">$128/mo</span>
+                  <span class="what-mini-card-label">Best Value</span>
+                </div>
+                <div class="what-mini-card" data-card="3">
+                  <div class="what-mini-card-logo"></div>
+                  <span class="what-mini-card-price">$156/mo</span>
+                  <span class="what-mini-card-label">Premium</span>
+                </div>
+              </div>
+            </div>
+            <div class="philosophy-card-content">
+              <span class="philosophy-card-label">What</span>
+              <p class="philosophy-card-text">A smarter way to compare health insurance — powered by AI, built for humans.</p>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="final-cta-section">
+    <!-- Decorative blobs -->
+    <div class="final-cta-blob-purple"></div>
+    <div class="final-cta-blob-blue"></div>
+    
+    <div class="final-cta-container">
+      <h2 class="final-cta-title">Your perfect <span class="gradient-text">policy</span> is waiting.</h2>
+      <p class="final-cta-subtitle">Let our AI do what comparison sites can't. Independent. Intelligent. Immediate.</p>
+      
+      <div class="final-cta-buttons">
+        <button class="final-cta-btn-primary">
+          <span>Start Chatting Now →</span>
+        </button>
+        <button class="final-cta-btn-secondary">Rather chat to a human? Click here</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <nav class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+      </nav>
+      <div class="footer-legal">
+        Konkrd Pty Ltd | ABN: XX XXX XXX XXX | AFSL: XXXXXX<br>
+        General advice only. We don't provide financial advice. Read the PDS before deciding.<br>
+        © 2026 Konkrd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hero CTA buttons - reveal chatbox on click
+    document.addEventListener('DOMContentLoaded', function() {
+      var btnFindPolicy = document.getElementById('btnFindPolicy');
+      var btnNewToHealth = document.getElementById('btnNewToHealth');
+      var heroCTAButtons = document.getElementById('heroCTAButtons');
+      var trustpilotInitial = document.getElementById('trustpilotInitial');
+      var heroTop = document.getElementById('heroTop');
+      var chatWrapper = document.querySelector('.chat-wrapper');
+      
+      function revealChatbox() {
+        // All transitions happen together
+        heroCTAButtons.classList.add('hidden');
+        trustpilotInitial.classList.add('hidden');
+        heroTop.classList.add('shifted');
+        chatWrapper.classList.add('visible');
+        
+        // Trigger the chat animation sequence after slide-up completes
+        setTimeout(function() {
+          triggerChatAnimation();
+        }, 400);
+      }
+      
+      if (btnFindPolicy) {
+        btnFindPolicy.addEventListener('click', revealChatbox);
+      }
+      if (btnNewToHealth) {
+        btnNewToHealth.addEventListener('click', revealChatbox);
+      }
+    });
+    
+    // 3D icon parallax on mouse move
+    (function() {
+      var hero = document.querySelector('.hero');
+      var iconLeft = document.querySelector('.icon-3d-left');
+      var iconRight = document.querySelector('.icon-3d-right');
+      if (!hero || !iconLeft || !iconRight) return;
+      
+      hero.addEventListener('mousemove', function(e) {
+        var rect = hero.getBoundingClientRect();
+        var x = (e.clientX - rect.left) / rect.width - 0.5;
+        var y = (e.clientY - rect.top) / rect.height - 0.5;
+        iconLeft.style.transform = 'translate(' + (x * -18) + 'px, ' + (y * -12) + 'px)';
+        iconRight.style.transform = 'translate(' + (x * 15) + 'px, ' + (y * -15) + 'px)';
+      });
+      
+      hero.addEventListener('mouseleave', function() {
+        iconLeft.style.transform = '';
+        iconRight.style.transform = '';
+      });
+    })();
+    
+    // Bot typing animation + quick reply chips + input micro-interaction
+    var chatAnimationTriggered = false;
+    
+    function triggerChatAnimation() {
+      if (chatAnimationTriggered) return;
+      chatAnimationTriggered = true;
+      
+      const messageRow = document.getElementById('botMessageRow');
+      const typingIndicator = document.getElementById('typingIndicator');
+      const messageText = document.getElementById('botMessageText');
+      const quickReplies = document.getElementById('quickReplies');
+      const textInput = document.querySelector('.text-input');
+      const inputWrapper = document.querySelector('.input-wrapper');
+      const fullMessage = "Hi! I'm here to help you find the perfect health insurance. Let's start simple — are you looking for cover just for yourself, or for your family too?";
+      
+      // Step 1: Slide in the message row with typing dots (after 500ms)
+      setTimeout(function() {
+        messageRow.classList.add('message-row-enter');
+      }, 500);
+      
+      // Step 2: After dots show for a bit, swap to typewriter text
+      setTimeout(function() {
+        typingIndicator.style.display = 'none';
+        messageText.style.display = 'block';
+        messageText.innerHTML = '<span class="cursor"></span>';
+        
+        let i = 0;
+        const speed = 28;
+        
+        function typeChar() {
+          if (i < fullMessage.length) {
+            const cursor = messageText.querySelector('.cursor');
+            const textNode = document.createTextNode(fullMessage.charAt(i));
+            messageText.insertBefore(textNode, cursor);
+            i++;
+            const jitter = Math.random() * 20 - 10;
+            setTimeout(typeChar, speed + jitter);
+          } else {
+            // Remove cursor
+            const cursor = messageText.querySelector('.cursor');
+            if (cursor) {
+              setTimeout(function() { cursor.remove(); }, 600);
+            }
+            
+            // Step 3: Show quick reply chips after typing finishes
+            setTimeout(function() {
+              quickReplies.style.display = 'flex';
+              // Small delay then expand
+              setTimeout(function() {
+                quickReplies.classList.add('expanded');
+              }, 50);
+              const chips = quickReplies.querySelectorAll('.quick-reply-chip');
+              chips.forEach(function(chip, idx) {
+                setTimeout(function() { chip.classList.add('visible'); }, idx * 120 + 200);
+              });
+              
+              // Step 4: Start input glow + cycling placeholder
+              setTimeout(function() {
+                if (inputWrapper) inputWrapper.classList.add('glow-active');
+                startCyclingPlaceholder();
+              }, 400);
+            }, 800);
+          }
+        }
+        
+        typeChar();
+      }, 1700);
+      
+      // Cycling placeholder
+      function startCyclingPlaceholder() {
+        const textInputField = document.querySelector('.text-input');
+        if (!textInputField) return;
+        
+        const placeholders = [
+          "Try: I need cover for my family...",
+          "Try: What's the cheapest hospital plan?",
+          "Try: I'm turning 31 soon...",
+          "Try: I want good dental & optical extras",
+          "Type your answer here..."
+        ];
+        let pIdx = 0;
+        textInputField.classList.add('cycling');
+        
+        setInterval(function() {
+          textInputField.classList.add('fading');
+          setTimeout(function() {
+            pIdx = (pIdx + 1) % placeholders.length;
+            textInputField.placeholder = placeholders[pIdx];
+            textInputField.classList.remove('fading');
+          }, 300);
+        }, 3000);
+      }
+    }
+
+    // Initialize all sliders
+    document.addEventListener('DOMContentLoaded', function() {
+      const sliders = document.querySelectorAll('.custom-slider');
+      
+      sliders.forEach(slider => {
+        // Initialize the slider appearance
+        updateSlider(slider);
+        
+        // Listen for input changes
+        slider.addEventListener('input', function() {
+          updateSlider(this);
+        });
+      });
+      
+      function updateSlider(slider) {
+        const min = parseFloat(slider.min);
+        const max = parseFloat(slider.max);
+        const value = parseFloat(slider.value);
+        const percentage = ((value - min) / (max - min)) * 100;
+        
+        // Update the gradient fill using CSS custom property
+        slider.style.setProperty('--slider-progress', percentage + '%');
+        
+        // For Webkit browsers, we need to update the background directly
+        const gradient = `linear-gradient(to right, 
+          #5498F9, #9B7BF6, #ED2EF2 ${percentage}%, 
+          #E8E8EA ${percentage}%)`;
+        slider.style.background = gradient;
+        
+        // Update the displayed value
+        const sliderId = slider.id;
+        const valueDisplay = document.querySelector(`[data-slider-value="${sliderId}"]`);
+        if (valueDisplay) {
+          valueDisplay.textContent = '$' + value;
+          
+          // Keep highlight class if it was originally highlighted
+          if (slider.hasAttribute('data-highlight')) {
+            valueDisplay.classList.add('highlight');
+          }
+        }
+      }
+    });
+    
+    // Testimonials carousel
+    (function() {
+      const track = document.getElementById('testimonials-track');
+      const prevBtn = document.getElementById('testimonials-prev');
+      const nextBtn = document.getElementById('testimonials-next');
+      if (!track || !prevBtn || !nextBtn) return;
+      
+      let currentIndex = 0;
+      const cards = track.querySelectorAll('.testimonial-card');
+      const gap = 43;
+      
+      function getVisibleCount() {
+        const wrapper = track.parentElement;
+        const cardWidth = cards[0].offsetWidth + gap;
+        return Math.floor((wrapper.offsetWidth + gap) / cardWidth) || 1;
+      }
+      
+      function slide() {
+        const cardWidth = cards[0].offsetWidth + gap;
+        track.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+      }
+      
+      prevBtn.addEventListener('click', function() {
+        if (currentIndex > 0) {
+          currentIndex--;
+          slide();
+        }
+      });
+      
+      nextBtn.addEventListener('click', function() {
+        const maxIndex = cards.length - getVisibleCount();
+        if (currentIndex < maxIndex) {
+          currentIndex++;
+          slide();
+        }
+      });
+      
+      window.addEventListener('resize', slide);
+    })();
+    
+    // Trust bar count-up animation
+    (function() {
+      const section = document.querySelector('.trust-bar-section');
+      if (!section) return;
+      
+      const stats = section.querySelectorAll('.trust-bar-stat');
+      const numbers = section.querySelectorAll('.trust-bar-number');
+      let animated = false;
+      
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+      
+      function animateCount(el) {
+        const target = parseInt(el.getAttribute('data-count-to'));
+        const prefix = el.getAttribute('data-prefix') || '';
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = target === 0 ? 600 : 1800;
+        const start = performance.now();
+        
+        function tick(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeOutCubic(progress);
+          const current = Math.round(eased * target);
+          
+          el.textContent = prefix + current + suffix;
+          
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = prefix + target + suffix;
+          }
+        }
+        
+        requestAnimationFrame(tick);
+      }
+      
+      function onIntersect(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !animated) {
+            animated = true;
+            
+            stats.forEach(function(stat, i) {
+              setTimeout(function() {
+                stat.classList.add('visible');
+              }, i * 120);
+            });
+            
+            numbers.forEach(function(num, i) {
+              setTimeout(function() {
+                animateCount(num);
+              }, i * 120 + 200);
+            });
+          }
+        });
+      }
+      
+      var observer = new IntersectionObserver(onIntersect, { threshold: 0.3 });
+      observer.observe(section);
+    })();
+    
+    // Magnetic cursor effect on gradient blob
+    (function() {
+      var hero = document.querySelector('.hero');
+      var blob = document.querySelector('.bg-gradient-center');
+      if (!hero || !blob) return;
+      
+      var baseX = 0, baseY = 0;
+      var currentX = 0, currentY = 0;
+      var ease = 0.1;
+      
+      hero.addEventListener('mousemove', function(e) {
+        var rect = hero.getBoundingClientRect();
+        var centerX = rect.width / 2;
+        var centerY = rect.height / 2;
+        var mouseX = e.clientX - rect.left;
+        var mouseY = e.clientY - rect.top;
+        
+        // More obvious magnetic pull - max 80px movement
+        baseX = (mouseX - centerX) * 0.1;
+        baseY = (mouseY - centerY) * 0.1;
+      });
+      
+      hero.addEventListener('mouseleave', function() {
+        baseX = 0;
+        baseY = 0;
+      });
+      
+      function animate() {
+        currentX += (baseX - currentX) * ease;
+        currentY += (baseY - currentY) * ease;
+        
+        blob.style.transform = 'translate(calc(-50% + ' + currentX + 'px), calc(-50% + ' + currentY + 'px))';
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+    
+    // Magnetic cursor effect for cards gradient blob
+    (function() {
+      var cardsContainer = document.getElementById('cardsContainer');
+      var cardsBlob = document.getElementById('cardsGradientBlob');
+      if (!cardsContainer || !cardsBlob) return;
+      
+      var targetX = 0, targetY = 0;
+      var currentX = 0, currentY = 0;
+      var ease = 0.08;
+      
+      cardsContainer.addEventListener('mousemove', function(e) {
+        var rect = cardsContainer.getBoundingClientRect();
+        var centerX = rect.left + rect.width / 2;
+        var centerY = rect.top + rect.height / 2;
+        
+        // More obvious magnetic pull - max 100px movement
+        targetX = (e.clientX - centerX) * 0.12;
+        targetY = (e.clientY - centerY) * 0.12;
+      });
+      
+      cardsContainer.addEventListener('mouseleave', function() {
+        targetX = 0;
+        targetY = 0;
+      });
+      
+      function animateCardsBlob() {
+        currentX += (targetX - currentX) * ease;
+        currentY += (targetY - currentY) * ease;
+        
+        cardsBlob.style.transform = 'translate(calc(-50% + ' + currentX + 'px), calc(-50% + ' + currentY + 'px))';
+        requestAnimationFrame(animateCardsBlob);
+      }
+      animateCardsBlob();
+    })();
+    
+    // Chatbox shrink + Cards grow on scroll effect
+    (function() {
+      var chatWrapper = document.querySelector('.chat-wrapper');
+      var cards = document.querySelectorAll('.plan-card');
+      var demoSection = document.querySelector('.demo-section');
+      if (!cards.length || !demoSection) return;
+      
+      function updateScrollEffects() {
+        var scrollY = window.scrollY || window.pageYOffset;
+        var windowHeight = window.innerHeight;
+        var demoRect = demoSection.getBoundingClientRect();
+        
+        // Chatbox shrink: only if visible, starts at 100px scroll, completes by 500px
+        if (chatWrapper && chatWrapper.classList.contains('visible')) {
+          var chatStart = 100;
+          var chatEnd = 500;
+          var chatProgress = 0;
+          
+          if (scrollY > chatStart) {
+            chatProgress = Math.min(1, (scrollY - chatStart) / (chatEnd - chatStart));
+          }
+          
+          var chatScale = 1 - (chatProgress * 0.08);
+          var chatOpacity = 1 - (chatProgress * 0.15);
+          chatWrapper.style.transform = 'scale(' + chatScale + ')';
+          chatWrapper.style.opacity = chatOpacity;
+        }
+        
+        // Cards grow: based on demo section position in viewport
+        // Start when demo section top is at 100% of viewport, complete at 10%
+        var cardsStartThreshold = windowHeight * 1.0;
+        var cardsEndThreshold = windowHeight * 0.1;
+        var cardsProgress = 0;
+        
+        if (demoRect.top < cardsStartThreshold) {
+          cardsProgress = Math.min(1, (cardsStartThreshold - demoRect.top) / (cardsStartThreshold - cardsEndThreshold));
+        }
+        
+        // Apply to each card with staggered offset
+        cards.forEach(function(card, index) {
+          var staggerOffset = index * 0.08; // 0, 0.08, 0.16 for cards
+          var cardProgress = Math.max(0, Math.min(1, (cardsProgress - staggerOffset) / (1 - staggerOffset * 2)));
+          
+          // Ease out cubic for smoother deceleration
+          var easedProgress = 1 - Math.pow(1 - cardProgress, 3);
+          
+          var cardScale = 0.7 + (easedProgress * 0.3); // 0.7 to 1
+          var cardY = 150 * (1 - easedProgress); // 150px to 0
+          var cardOpacity = easedProgress; // 0 to 1
+          
+          card.style.transform = 'translateY(' + cardY + 'px) scale(' + cardScale + ')';
+          card.style.opacity = cardOpacity;
+        });
+      }
+      
+      window.addEventListener('scroll', updateScrollEffects, { passive: true });
+      updateScrollEffects();
+    })();
+    
+    // Testimonials woman parallax effect
+    (function() {
+      var photo = document.querySelector('.testimonials-photo img');
+      var section = document.querySelector('.testimonials-section');
+      if (!photo || !section) return;
+      
+      function updateParallax() {
+        var rect = section.getBoundingClientRect();
+        var windowHeight = window.innerHeight;
+        
+        // Only apply when section is in view
+        if (rect.top < windowHeight && rect.bottom > 0) {
+          // Calculate progress through the section
+          var progress = (windowHeight - rect.top) / (windowHeight + rect.height);
+          // Subtle parallax: image moves slower than scroll (30px range)
+          var translateY = (progress - 0.5) * 60;
+          photo.style.transform = 'scaleX(-1) translateY(' + translateY + 'px)';
+        }
+      }
+      
+      window.addEventListener('scroll', updateParallax, { passive: true });
+      updateParallax();
+    })();
+    
+    // Feature pills scroll reveal animation
+    (function() {
+      var pills = document.querySelectorAll('.feature-pill');
+      if (!pills.length) return;
+      
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            // Trigger all pills with staggered CSS delays
+            pills.forEach(function(pill) {
+              pill.classList.add('visible');
+            });
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      
+      // Observe the first pill to trigger all
+      observer.observe(pills[0]);
+    })();
+    
+    // Dynamic price calculation based on sliders
+    (function() {
+      var sliders = document.querySelectorAll('.custom-slider[data-card]');
+      
+      // Store current slider values for each card
+      var cardValues = {
+        1: { excess: 250, extras: 250 },
+        2: { excess: 500, extras: 350 },
+        3: { excess: 750, extras: 150 }
+      };
+      
+      sliders.forEach(function(slider) {
+        slider.addEventListener('input', function() {
+          var cardId = this.getAttribute('data-card');
+          var type = this.getAttribute('data-type');
+          var value = parseInt(this.value);
+          
+          // Update stored value
+          cardValues[cardId][type] = value;
+          
+          // Get the price element for this card
+          var priceEl = document.querySelector('[data-card-price="' + cardId + '"]');
+          if (!priceEl) return;
+          
+          var basePrice = parseFloat(priceEl.getAttribute('data-base-price'));
+          
+          // Calculate price adjustment
+          // Lower excess = higher premium, higher extras = higher premium
+          var excessValue = cardValues[cardId].excess;
+          var extrasValue = cardValues[cardId].extras;
+          
+          // Excess: $250 adds $30, $500 adds $15, $750 adds $0
+          var excessAdjust = (750 - excessValue) * 0.06;
+          
+          // Extras: every $50 above $100 adds $8
+          var extrasAdjust = ((extrasValue - 100) / 50) * 8;
+          
+          var newPrice = basePrice + excessAdjust + extrasAdjust;
+          
+          // Animate the price change
+          priceEl.style.transition = 'transform 0.2s ease, color 0.2s ease';
+          priceEl.style.transform = 'scale(1.05)';
+          priceEl.style.color = '#5498F9';
+          
+          setTimeout(function() {
+            priceEl.textContent = '$' + newPrice.toFixed(2);
+            priceEl.style.transform = 'scale(1)';
+            priceEl.style.color = '';
+          }, 100);
+        });
+      });
+    })();
+    
+    // Philosophy Cards Micro-Animations
+    (function() {
+      // WHY Card Animation - Option selection
+      function animateWhyCard() {
+        var pills = document.querySelectorAll('.why-option-pill');
+        var currentSelected = 0;
+        
+        function selectOption() {
+          pills.forEach(function(pill, index) {
+            pill.classList.remove('selected', 'faded');
+            if (index === currentSelected) {
+              pill.classList.add('selected');
+            } else {
+              pill.classList.add('faded');
+            }
+          });
+          
+          currentSelected = (currentSelected + 1) % pills.length;
+        }
+        
+        // Initial state - all normal
+        setTimeout(function() {
+          selectOption();
+        }, 1000);
+        
+        // Loop the selection
+        setInterval(function() {
+          // Reset all
+          pills.forEach(function(pill) {
+            pill.classList.remove('selected', 'faded');
+          });
+          
+          setTimeout(function() {
+            selectOption();
+          }, 800);
+        }, 3000);
+      }
+      
+      // HOW Card Animation - Chat conversation
+      function animateHowCard() {
+        var userBubble = document.querySelector('.how-bubble.user');
+        var typing = document.querySelector('.how-typing');
+        var aiBubble = document.querySelector('.how-bubble.ai');
+        
+        function runChatSequence() {
+          // Reset
+          userBubble.classList.remove('visible');
+          typing.classList.remove('visible');
+          typing.style.display = 'flex';
+          aiBubble.classList.remove('visible');
+          aiBubble.style.display = 'none';
+          
+          // User message appears
+          setTimeout(function() {
+            userBubble.classList.add('visible');
+          }, 500);
+          
+          // Typing indicator
+          setTimeout(function() {
+            typing.classList.add('visible');
+          }, 1200);
+          
+          // AI response replaces typing
+          setTimeout(function() {
+            typing.style.display = 'none';
+            aiBubble.style.display = 'block';
+            aiBubble.classList.add('visible');
+          }, 2400);
+        }
+        
+        // Initial run
+        runChatSequence();
+        
+        // Loop
+        setInterval(runChatSequence, 5000);
+      }
+      
+      // WHAT Card Animation - Comparison cards
+      function animateWhatCard() {
+        var cards = document.querySelectorAll('.what-mini-card');
+        
+        function runCompareSequence() {
+          // Reset all cards
+          cards.forEach(function(card) {
+            card.classList.remove('visible', 'winner');
+          });
+          
+          // Cards slide in one by one
+          cards.forEach(function(card, index) {
+            setTimeout(function() {
+              card.classList.add('visible');
+            }, 300 + (index * 200));
+          });
+          
+          // Middle card becomes winner
+          setTimeout(function() {
+            cards[1].classList.add('winner');
+          }, 1400);
+        }
+        
+        // Initial run
+        runCompareSequence();
+        
+        // Loop
+        setInterval(runCompareSequence, 4500);
+      }
+      
+      // Start animations when cards are in view
+      var philosophyCards = document.querySelector('.philosophy-cards-wrapper');
+      if (philosophyCards) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              animateWhyCard();
+              animateHowCard();
+              animateWhatCard();
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        
+        observer.observe(philosophyCards);
+      }
+    })();
+    
+    // HIW Cards scroll reveal animation
+    (function() {
+      var hiwCards = document.querySelectorAll('.hiw-card');
+      if (!hiwCards.length) return;
+      
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.2 });
+      
+      hiwCards.forEach(function(card) {
+        observer.observe(card);
+      });
+    })();
+  </script>
+</body>
+</html>
